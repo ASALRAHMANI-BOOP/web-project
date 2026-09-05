@@ -1,0 +1,108 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-image: url(../img/photo_2026-08-22_15-08-30.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    font-family: Tahoma, Arial, sans-serif;
+}
+
+header {
+    background-color: rgba(255, 192, 203, 0.9);
+    height: 100px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.nav-items-right {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-items-left {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-items-right a,
+.nav-items-left a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-items-right a:hover,
+.nav-items-left a:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 8px 30px rgba(255, 255, 255, 0.2);
+}
+
+.nav-items-right a:active,
+.nav-items-left a:active {
+    transform: scale(0.92);
+    transition: all 0.05s ease;
+}
+
+.nav-items-right a::after,
+.nav-items-left a::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    right: 50%;
+    width: 0;
+    height: 3px;
+    background: #ffffff;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    transform: translateX(50%);
+}
+
+.nav-items-right a:hover::after,
+.nav-items-left a:hover::after {
+    width: 60%;
+}
+
+.content {
+    margin-top: 140px;
+    padding: 40px;
+    text-align: center;
+    color: #fff;
+}
+
+.content h1 {
+    font-size: 40px;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+}
+
+.content p {
+    font-size: 20px;
+    opacity: 0.9;
+    margin-top: 10px;
+}
+.img{
+    width: 20px;
+    height: 20px;
+
+}
