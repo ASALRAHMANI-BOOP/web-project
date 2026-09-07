@@ -1,0 +1,12 @@
+.head-style{
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    font-size: 2rem;
+    text-align: center;
+    color: khaki;
+    justify-content: center;
+    padding: 25px;
+    background-color: rgb(237, 61, 131,);
+    font-family: 'Tanha';
+}
