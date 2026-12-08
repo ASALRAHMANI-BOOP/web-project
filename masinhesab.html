@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='UTF-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>ماشین حساب</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link href="public/css/bs5.css" rel="stylesheet">
+
+    <link rel='stylesheet' type='text/css' media='screen' href='./public/css/masinhesab.css'>
+</head>
+<body>
+    
+    <div class="container mainMashin">
+    <header class="masin"><h1>ماشین حساب</h1></header>
+
+        <div class="calculator">
+            <input type="text" class="display" id="inputNumber" placeholder="ماشین حساب">
+        </div>
+        <div class="container rowMashin">
+            <div class="btn btn-primary" onclick="writeNumber('7')">7</div>
+            <div class="btn btn-primary" onclick="writeNumber('8')">8</div>
+            <div class="btn btn-primary" onclick="writeNumber('9')">9</div>
+            <div class="btn btn-primary" onclick="changeOperation('+')">+</div>
+        </div>
+        <div class="container rowMashin">
+            <div class="btn btn-primary" onclick="writeNumber('4')">4</div>
+            <div class="btn btn-primary" onclick="writeNumber('5')">5</div>
+            <div class="btn btn-primary" changeOperation>6</div>
+            <div class="btn btn-primary" onclick="changeOperation('-')">-</div>
+        </div>
+        <div class="container rowMashin">
+            <div class="btn btn-primary" onclick="writeNumber('1')">1</div>
+            <div class="btn btn-primary" onclick="writeNumber('2')">2</div>
+            <div class="btn btn-primary" onclick="writeNumber('3')">3</div>
+            <div class="btn btn-primary" onclick="changeOperation('*')">*</div>
+        </div>
+        <div class="container rowMashin">
+            <div class="btn btn-primary" onclick="writeNumber('.')">.</div>
+            <div class="btn btn-primary" onclick="writeNumber('0')">0</div>
+            <div class="btn btn-primary" onclick="nateje('=')">=</div>
+            <div class="btn btn-primary" onclick="changeOperation('/')">/</div>
+        </div>
+        <div class="contsinern rowMashin">
+            <div class="btn btn-primary" onclick="clearInput()">C</div>
+
+        </div>
+
+    </div>
+    
+</body>
+</html>
+<script>
+    let inputMeghdarAll='';
+    let op='';
+    function writeNumber( numberHTML){
+        inputMeghdarAll=inputMeghdarAll+numberHTML;
+        document.getElementById('inputNumber').value=inputMeghdarAll;
+    }
+   
+    function nateje(){
+        str1=inputMeghdarAll.split(op);
+        
+        inputMeghdarAll=inputMeghdarAll+'=';
+        document.getElementById('inputNumber').value=inputMeghdarAll;
+        result=0;
+        if(op=='+'){
+            result=Number(str1[0])+Number(str1[1]);
+            inputMeghdarAll=inputMeghdarAll+String(result);
+            document.getElementById('inputNumber').value=inputMeghdarAll;
+        }
+        if(op=='-'){
+            result=Number(str1[0])-Number(str1[1]);
+            inputMeghdarAll=inputMeghdarAll+String(result);
+            document.getElementById('inputNumber').value=inputMeghdarAll;
+        }
+        if(op=='*'){
+            result=Number(str1[0])*Number(str1[1]);
+            inputMeghdarAll=inputMeghdarAll+String(result);
+            document.getElementById('inputNumber').value=inputMeghdarAll;
+        }
+        if(op=='/'){
+            result=Number(str1[0])/Number(str1[1]);
+            inputMeghdarAll=inputMeghdarAll+String(result);
+            document.getElementById('inputNumber').value=inputMeghdarAll;
+        }
+
+
+
+
+    }
+    function changeOperation(opHTML){
+        op=opHTML;
+        inputMeghdarAll=inputMeghdarAll+opHTML;
+        document.getElementById('inputNumber').value=inputMeghdarAll;
+    }
+    function clearInput(){
+        document.getElementById('inputNumber').value='';
+        inputMeghdarAll='';
+    }
+</script>
